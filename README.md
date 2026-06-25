@@ -1,16 +1,65 @@
-# React + Vite
+# 🏟️ TurfSpace - Multi-Vendor Turf Booking Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-Currently, two official plugins are available:
+TurfSpace is a responsive, full-stack, multi-vendor platform designed to bridge the gap between sports enthusiasts and turf owners. Players can seamlessly discover, book, and pay for sports venues, while turf owners can manage their listings, track live availability, and monitor revenue through a dedicated dashboard.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+### For Players (End Users)
+* **Smart Discovery:** Search turfs by location, sport (Football, Cricket, Tennis), price, and ratings.
+* **Live Slot Booking:** Interactive calendar to view real-time availability and prevent double-booking.
+* **Direct Checkout:** Instant booking confirmation with integrated payment gateways (Razorpay).
+* **Booking Management:** View upcoming matches, past booking history, and download invoices.
+* **Mobile-First UI:** A seamless experience on both mobile devices and laptop screens.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### For Turf Owners
+* **Listing Management:** Add and edit turf details, upload images, and set custom pricing.
+* **Availability Control:** Block slots for maintenance, open slots, and manage holiday schedules.
+* **Dashboard & Analytics:** Track today's earnings, monthly revenue trends, and most booked hours.
 
-## Expanding the ESLint configuration
+### For Admins
+* **Platform Control:** Verify new turf listings, manage users, and handle disputes.
+* **Global Analytics:** Monitor total platform revenue, active users, and popular venues.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack
+
+**Frontend:**
+* React.js (Functional Components, Hooks)
+* React Router v6
+* Tailwind CSS (Styling & Responsive Design)
+* Axios / TanStack Query (Data Fetching)
+
+**Backend:**
+* Node.js & Express.js
+* MongoDB & Mongoose
+* JSON Web Tokens (JWT) for Authentication
+
+**Integrations & Deployment:**
+* **Payments:** Razorpay / Stripe
+* **Storage:** Cloudinary (Turf images)
+* **Frontend Hosting:** Vercel
+* **Backend Hosting:** Render
+
+---
+
+## 💻 Getting Started
+
+Follow these instructions to set up the project locally on your machine.
+
+### Prerequisites
+* Node.js (v16 or higher)
+* MongoDB (Local instance or MongoDB Atlas cluster)
+* Git
+
+### Installation
+
+**1. Clone the repository:**
+```bash
+git clone [https://github.com/your-username/turfspace.git](https://github.com/your-username/turfspace.git)
+cd turfspace
