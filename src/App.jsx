@@ -1,42 +1,42 @@
 import React, { useState } from 'react';
-import AuthView from './components/AuthView';
-import DashboardLayout from './components/DashboardLayout';
-import TurfCard from './components/TurfCard';
-import SlotPicker from './components/SlotPicker';
-import CheckoutForm from './components/CheckoutForm';
-import OwnerOverview from './components/OwnerOverview';
-import OwnerTurfs from './components/OwnerTurfs';
-import OwnerBookings from './components/OwnerBookings';
-import OwnerSlots from './components/OwnerSlots';
+import AuthView from './components/auth-view';
+import DashboardLayout from './components/dashboard-layout';
+import TurfCard from './components/turf-card';
+import SlotPicker from './components/slot-picker';
+import CheckoutForm from './components/checkout-form';
+import OwnerOverview from './components/owner-overview';
+import OwnerTurfs from './components/owner-turfs';
+import OwnerBookings from './components/owner-bookings';
+import OwnerSlots from './components/owner-slots';
 
 // --- initial Mock Database ---
 const INITIAL_TURFS = [
   {
     _id: 't1',
-    name: 'Camp Nou Arena',
-    description: 'A premium, professional 7v7 natural grass pitch with floodlights, locker rooms, and spectator seating.',
-    location: { address: '45 Stadium Ave', city: 'Barcelona' },
-    pricePerHour: 75,
+    name: 'Sporty5 Turf',
+    description: 'A premium, professional badmitton court 1v1,2v2 wooden flooring with floodlights, locker rooms, and spectator seating.',
+    location: { address: '45,near bus stand', city: 'Perundurai' },
+    pricePerHour: 150,
     facilities: ['Floodlights', 'Locker Room', 'Showers', 'Parking'],
     rating: 4.9,
     operatingHours: { open: '08:00', close: '22:00' },
   },
   {
     _id: 't2',
-    name: 'Wembley Futsal Club',
-    description: 'Indoor FIFA certified turf field with high-performance shock absorption flooring. Ideal for fast paced 5v5 futsal.',
-    location: { address: '12 Wembley Park', city: 'London' },
-    pricePerHour: 50,
+    name: 'Sports Arena',
+    description: 'A premium, tennis,pickle ball court with locker rooms, and spectator seating.',
+    location: { address: 'near EB office,sivashakthi nagar ', city: 'Perundurai' },
+    pricePerHour: 250,
     facilities: ['Locker Room', 'Drinking Water', 'Restroom', 'First Aid'],
     rating: 4.7,
     operatingHours: { open: '09:00', close: '23:00' },
   },
   {
     _id: 't3',
-    name: 'San Siro Turf Hub',
-    description: 'Premium outdoor astroturf court surrounded by beautiful greenery. Offers night light booking and refreshment lounge.',
-    location: { address: '9 Milan Bypass', city: 'Milan' },
-    pricePerHour: 60,
+    name: 'Volley Ball Court',
+    description: 'A premium, volley ball court with locker rooms, and spectator seating.',
+    location: { address: 'near EB office,sivashakthi nagar ', city: 'Perundurai' },
+    pricePerHour: 120,
     facilities: ['Floodlights', 'Parking', 'Cafeteria', 'Restroom'],
     rating: 4.8,
     operatingHours: { open: '06:00', close: '22:00' },
@@ -46,7 +46,7 @@ const INITIAL_TURFS = [
 const INITIAL_BOOKINGS = [
   {
     _id: 'b1',
-    user: { name: 'Jane Player', email: 'jane@player.com', phone: '9876543210' },
+    user: { name: 'Jane', email: 'jane@example.com', phone: '9876543210' },
     turf: { name: 'Camp Nou Arena' },
     date: new Date(),
     timeSlot: { startTime: '18:00', endTime: '19:00' },
@@ -175,7 +175,7 @@ export default function App() {
   const getAnalyticsData = () => {
     // Filter out only confirmed, active bookings for revenue computation
     const activeBookings = bookings.filter((b) => b.bookingStatus === 'confirmed');
-    
+
     // Check bookings belonging to this owner
     // For mock setup, matches any booking against loaded turfs
     const totalRevenue = activeBookings
@@ -285,15 +285,13 @@ export default function App() {
                       return (
                         <div
                           key={booking._id}
-                          className={`bg-white border-4 border-black p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${
-                            isCancelled ? 'opacity-65' : ''
-                          }`}
+                          className={`bg-white border-4 border-black p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${isCancelled ? 'opacity-65' : ''
+                            }`}
                         >
                           <div className="space-y-1">
                             <span
-                              className={`border border-black font-black text-[9px] uppercase px-2 py-0.5 ${
-                                isCancelled ? 'bg-red-200' : 'bg-[#a7f3d0]'
-                              }`}
+                              className={`border border-black font-black text-[9px] uppercase px-2 py-0.5 ${isCancelled ? 'bg-red-200' : 'bg-[#a7f3d0]'
+                                }`}
                             >
                               {booking.bookingStatus}
                             </span>

@@ -1,34 +1,15 @@
 import React, { useState } from 'react';
 
-/**
- * OwnerSlots - Dynamic slot availability manager for turf owners.
- * Supports:
- * - Dropdown selection of registered turf arenas.
- * - Carousel of the next 7 days + native date-picker input.
- * - Neo-Brutalist grid displaying each slot's status.
- * - Detailed client card overview for booked slots.
- * - Inline cancelation action to release booked slots.
- * - "Block Slot" action to manually close slots for maintenance/offline bookings.
- *
- * @param {Object} props
- * @param {Array} props.turfs - List of owner's turfs
- * @param {Array} props.bookings - List of bookings
- * @param {function} props.onCancelBooking - Booking cancellation callback
- * @param {function} props.onBlockSlot - Manual slot block callback
- */
 export default function OwnerSlots({
   turfs = [],
   bookings = [],
   onCancelBooking = () => {},
   onBlockSlot = () => {},
 }) {
-  // 1. Turf Selection State
   const [selectedTurfId, setSelectedTurfId] = useState(turfs[0]?._id || '');
 
-  // Retrieve selected turf details
   const selectedTurf = turfs.find((t) => t._id === selectedTurfId) || turfs[0];
 
-  // 2. Date Selection States
   const generateDates = () => {
     const dates = [];
     const today = new Date();
@@ -43,7 +24,6 @@ export default function OwnerSlots({
   const dateList = generateDates();
   const [selectedDate, setSelectedDate] = useState(dateList[0]);
 
-  // Handle manual date selection from input
   const handleCustomDateChange = (e) => {
     if (e.target.value) {
       setSelectedDate(new Date(e.target.value));
@@ -68,10 +48,8 @@ export default function OwnerSlots({
     _id: turfId,
     name = 'Arena Pitch',
     operatingHours = { open: '08:00', close: '22:00' },
-    location = { address: '', city: '' },
   } = selectedTurf;
 
-  // Generate hours array from opening to closing time
   const generateSlots = () => {
     const slots = [];
     const [openHour] = operatingHours.open.split(':').map(Number);
@@ -87,7 +65,6 @@ export default function OwnerSlots({
 
   const slotList = generateSlots();
 
-  // Inspect slot availability and bookings details
   const getSlotDetails = (slot) => {
     const dateStr = selectedDate.toDateString();
     const booking = bookings.find(
@@ -109,15 +86,12 @@ export default function OwnerSlots({
 
   return (
     <div className="space-y-8 animate-fadeIn">
-      {/* 1. Header Tab Info */}
       <div className="border-b-4 border-black pb-4">
         <h4 className="text-2xl font-black text-black uppercase tracking-tight mb-1">Slot Availability Manager</h4>
         <p className="text-sm font-bold text-gray-600">Track real-time bookings, block slots for maintenance, or cancel reservations</p>
       </div>
 
-      {/* 2. Controls Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-[#bae6fd] border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-        {/* Arena Select */}
         <div className="space-y-2">
           <label htmlFor="turf-select" className="block text-xs font-black uppercase text-black tracking-wide">
             1. Select Turf Arena
@@ -136,7 +110,6 @@ export default function OwnerSlots({
           </select>
         </div>
 
-        {/* Date Selector input */}
         <div className="space-y-2 md:col-span-2">
           <label htmlFor="custom-date-picker" className="block text-xs font-black uppercase text-black tracking-wide">
             2. Choose Specific Date
@@ -164,7 +137,6 @@ export default function OwnerSlots({
         </div>
       </div>
 
-      {/* 3. Horizontal Date Carousel for Next 7 Days */}
       <div className="space-y-2">
         <label className="block text-xs font-black uppercase text-gray-800 tracking-wide">
           Quick Date Selector (Next 7 Days)
@@ -196,7 +168,6 @@ export default function OwnerSlots({
         </div>
       </div>
 
-      {/* 4. Slot Availability Matrix */}
       <div className="space-y-4">
         <div className="flex justify-between items-center border-b-2 border-black pb-2">
           <h5 className="text-lg font-black uppercase text-black">
@@ -268,7 +239,6 @@ export default function OwnerSlots({
                 </button>
               );
             } else {
-              // booked status
               cardBg = 'bg-white';
               statusBadge = 'bg-[#fca5a5] text-red-800 border-red-500';
               detailsView = (
@@ -309,7 +279,6 @@ export default function OwnerSlots({
                 key={slot.startTime}
                 className={`border-4 border-black p-5 flex flex-col justify-between shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all ${cardBg}`}
               >
-                {/* Stripe effect for Blocked slots */}
                 {status === 'blocked' && (
                   <div className="absolute inset-0 opacity-5 bg-[repeating-linear-gradient(45deg,_#000,_#000_8px,_transparent_8px,_transparent_16px)] pointer-events-none"></div>
                 )}

@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
 
-/**
- * SlotPicker - Interactive date and time slot selector for players.
- * Styled in the public Neo-Brutalist Light theme.
- *
- * @param {Object} props
- * @param {Object} props.turf - Active turf object to select slots on
- * @param {Array} props.bookings - Database bookings to filter conflicts
- * @param {function} props.onSelectSlot - Callback returning ({ date, timeSlot })
- * @param {function} props.onBack - Callback to return to listings explore view
- */
 export default function SlotPicker({
   turf,
   bookings = [],
@@ -23,7 +13,6 @@ export default function SlotPicker({
     location = { address: '123 Stadium Road', city: 'Metroville' },
   } = turf || {};
 
-  // Generate 7 upcoming dates (starting today)
   const generateDates = () => {
     const dates = [];
     const today = new Date();
@@ -39,7 +28,6 @@ export default function SlotPicker({
   const [selectedDate, setSelectedDate] = useState(dateList[0]);
   const [selectedSlot, setSelectedSlot] = useState(null);
 
-  // Generate hourly slots based on open/close operating hours (HH:MM)
   const generateSlots = () => {
     const slots = [];
     const [openHour] = operatingHours.open.split(':').map(Number);
@@ -55,7 +43,6 @@ export default function SlotPicker({
 
   const slotList = generateSlots();
 
-  // Check if a time slot is already confirmed as booked for the selected date
   const isSlotBooked = (slot) => {
     const selectedDateStr = selectedDate.toDateString();
     return bookings.some(
@@ -63,7 +50,7 @@ export default function SlotPicker({
         b.bookingStatus === 'confirmed' &&
         new Date(b.date).toDateString() === selectedDateStr &&
         b.timeSlot?.startTime === slot.startTime &&
-        b.turf?.name === name // checks bookings against this turf name
+        b.turf?.name === name
     );
   };
 
@@ -77,7 +64,6 @@ export default function SlotPicker({
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto animate-fadeIn">
-      {/* Back CTA Button */}
       <button
         onClick={onBack}
         className="flex items-center gap-1.5 text-xs font-black uppercase bg-white px-3 py-2 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer"
@@ -88,7 +74,6 @@ export default function SlotPicker({
         <span>Back to listings</span>
       </button>
 
-      {/* Turf Card Info Panel */}
       <div className="bg-white border-4 border-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="bg-[#fde047] text-black border border-black text-[9px] uppercase font-black px-2 py-0.5">
@@ -108,7 +93,6 @@ export default function SlotPicker({
         </div>
       </div>
 
-      {/* 1. Date Selector Cards Carousel */}
       <div className="space-y-2">
         <label className="block text-xs font-black uppercase tracking-wider text-gray-800">1. Select Booking Date</label>
         <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none">
@@ -124,7 +108,7 @@ export default function SlotPicker({
                 type="button"
                 onClick={() => {
                   setSelectedDate(date);
-                  setSelectedSlot(null); // Reset selected slot on date change
+                  setSelectedSlot(null);
                 }}
                 className={`flex flex-col items-center justify-center min-w-[70px] h-[90px] border-3 border-black p-2 font-black transition-all cursor-pointer ${
                   isSelected
@@ -141,7 +125,6 @@ export default function SlotPicker({
         </div>
       </div>
 
-      {/* 2. Hourly Grid Selection */}
       <div className="space-y-3">
         <label className="block text-xs font-black uppercase tracking-wider text-gray-800">
           2. Choose Time Slot ({operatingHours.open} - {operatingHours.close})
@@ -181,7 +164,6 @@ export default function SlotPicker({
         </div>
       </div>
 
-      {/* 3. Summary & Payment Progression */}
       {selectedSlot && (
         <div className="bg-white border-4 border-black p-5 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex flex-col sm:flex-row items-center justify-between gap-4 animate-scaleUp">
           <div className="space-y-1 text-center sm:text-left">

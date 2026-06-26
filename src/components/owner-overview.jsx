@@ -1,16 +1,5 @@
 import React from 'react';
 
-/**
- * OwnerOverview - Analytics Overview Tab for Turf Owners.
- * Styled in the Sleek Dark Mode theme.
- *
- * @param {Object} props
- * @param {Object} props.analyticsData - Object containing counts
- * @param {number} props.analyticsData.activeTurfsCount
- * @param {number} props.analyticsData.totalBookings
- * @param {number} props.analyticsData.totalRevenue
- * @param {number} props.analyticsData.occupancyRate
- */
 export default function OwnerOverview({ analyticsData }) {
   const {
     activeTurfsCount = 3,
@@ -19,7 +8,6 @@ export default function OwnerOverview({ analyticsData }) {
     occupancyRate = 68,
   } = analyticsData || {};
 
-  // Mock weekly revenue for the custom SVG line graph
   const weeklyData = [
     { day: 'Mon', revenue: 420 },
     { day: 'Tue', revenue: 680 },
@@ -30,7 +18,6 @@ export default function OwnerOverview({ analyticsData }) {
     { day: 'Sun', revenue: 1450 },
   ];
 
-  // Map revenue numbers to coordinate spaces for a 400x150 SVG frame
   const maxRevenue = Math.max(...weeklyData.map((d) => d.revenue));
   const points = weeklyData
     .map((d, index) => {
@@ -42,9 +29,7 @@ export default function OwnerOverview({ analyticsData }) {
 
   return (
     <div className="space-y-8 animate-fadeIn">
-      {/* 1. Statistics Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {/* Card 1: Revenue */}
         <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mb-2">Total Revenue</p>
           <div className="flex items-center gap-1.5">
@@ -58,7 +43,6 @@ export default function OwnerOverview({ analyticsData }) {
           <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wide mt-4">Calculated from confirmed bookings</p>
         </div>
 
-        {/* Card 2: Bookings */}
         <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mb-2">Total Bookings</p>
           <div className="flex items-center gap-1.5">
@@ -72,7 +56,6 @@ export default function OwnerOverview({ analyticsData }) {
           <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wide mt-4">Across all active arenas</p>
         </div>
 
-        {/* Card 3: Active Turfs */}
         <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mb-2">Active Turfs</p>
           <div className="flex items-center gap-1.5">
@@ -86,7 +69,6 @@ export default function OwnerOverview({ analyticsData }) {
           <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wide mt-4">Live and available for booking</p>
         </div>
 
-        {/* Card 4: Occupancy Rate */}
         <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mb-2">Average Occupancy</p>
           <div className="flex items-center gap-1.5">
@@ -101,9 +83,7 @@ export default function OwnerOverview({ analyticsData }) {
         </div>
       </div>
 
-      {/* 2. Custom Line Graph & Details */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Graph area */}
         <div className="lg:col-span-2 bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -116,14 +96,12 @@ export default function OwnerOverview({ analyticsData }) {
             </select>
           </div>
 
-          {/* SVG Line Graph */}
           <div className="w-full h-48 sm:h-60 flex items-center justify-center">
             <svg
               className="w-full h-full text-black overflow-visible"
               viewBox="0 0 400 150"
               preserveAspectRatio="none"
             >
-              {/* Definitions for gradients */}
               <defs>
                 <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.25" />
@@ -131,18 +109,15 @@ export default function OwnerOverview({ analyticsData }) {
                 </linearGradient>
               </defs>
 
-              {/* Grid Lines */}
               <line x1="30" y1="30" x2="380" y2="30" stroke="#e2e8f0" strokeWidth="1.5" strokeDasharray="4 4" />
               <line x1="30" y1="80" x2="380" y2="80" stroke="#e2e8f0" strokeWidth="1.5" strokeDasharray="4 4" />
               <line x1="30" y1="130" x2="380" y2="130" stroke="#000000" strokeWidth="2.5" />
 
-              {/* Gradient Shading beneath path */}
               <path
                 d={`M30,130 L${points} L360,130 Z`}
                 fill="url(#chartGradient)"
               />
 
-              {/* The actual line plot */}
               <polyline
                 fill="none"
                 stroke="#7c3aed"
@@ -152,7 +127,6 @@ export default function OwnerOverview({ analyticsData }) {
                 strokeLinejoin="round"
               />
 
-              {/* Graph Interactive Node Circles */}
               {weeklyData.map((d, index) => {
                 const x = 30 + index * 55;
                 const y = 130 - (d.revenue / maxRevenue) * 100;
@@ -170,7 +144,6 @@ export default function OwnerOverview({ analyticsData }) {
                 );
               })}
 
-              {/* X Axis Labels */}
               {weeklyData.map((d, index) => {
                 const x = 30 + index * 55;
                 return (
@@ -189,7 +162,6 @@ export default function OwnerOverview({ analyticsData }) {
           </div>
         </div>
 
-        {/* Right Info Column: Quick actions / Peak hours */}
         <div className="bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] space-y-6">
           <div>
             <h4 className="text-lg font-black text-black uppercase">Popular Slots</h4>

@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
 
-/**
- * OwnerTurfs - Turf Listings Tab for Owners.
- * Supports Listing, Adding (Modal), Editing (Modal), and Deleting turfs.
- * Styled in the Sleek Dark Mode theme.
- *
- * @param {Object} props
- * @param {Array} props.turfs - List of turf items
- * @param {function} props.onAddTurf - Callback to trigger turf creation API
- * @param {function} props.onUpdateTurf - Callback to trigger turf edit API
- * @param {function} props.onDeleteTurf - Callback to trigger turf delete API
- */
 export default function OwnerTurfs({
   turfs = [],
   onAddTurf = () => {},
@@ -20,7 +9,6 @@ export default function OwnerTurfs({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTurf, setEditingTurf] = useState(null);
 
-  // Form State
   const initialFormState = {
     name: '',
     description: '',
@@ -44,14 +32,12 @@ export default function OwnerTurfs({
     'First Aid',
   ];
 
-  // Open modal for new turf
   const handleOpenAdd = () => {
     setEditingTurf(null);
     setFormData(initialFormState);
     setIsModalOpen(true);
   };
 
-  // Open modal for editing turf
   const handleOpenEdit = (turf) => {
     setEditingTurf(turf);
     setFormData({
@@ -67,13 +53,11 @@ export default function OwnerTurfs({
     setIsModalOpen(true);
   };
 
-  // Handle text input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Handle facility checkbox changes
   const handleFacilityChange = (facility) => {
     setFormData((prev) => {
       const isSelected = prev.facilities.includes(facility);
@@ -84,11 +68,9 @@ export default function OwnerTurfs({
     });
   };
 
-  // Submit Form
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Map form state to the Turf schema format
     const turfPayload = {
       name: formData.name,
       description: formData.description,
@@ -116,23 +98,22 @@ export default function OwnerTurfs({
   const getFacilityStyle = (facility) => {
     switch (facility) {
       case 'Floodlights':
-        return 'bg-[#fef08a] text-black'; // Neon yellow
+        return 'bg-[#fef08a] text-black';
       case 'Parking':
-        return 'bg-[#bae6fd] text-black'; // Light blue
+        return 'bg-[#bae6fd] text-black';
       case 'Locker Room':
-        return 'bg-[#fbcfe8] text-black'; // Pastel pink
+        return 'bg-[#fbcfe8] text-black';
       case 'Showers':
-        return 'bg-[#c6f6d5] text-black'; // Mint
+        return 'bg-[#c6f6d5] text-black';
       case 'Drinking Water':
-        return 'bg-[#fed7aa] text-black'; // Soft orange
+        return 'bg-[#fed7aa] text-black';
       default:
-        return 'bg-[#e9d5ff] text-black'; // Pastel purple
+        return 'bg-[#e9d5ff] text-black';
     }
   };
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      {/* Tab Header Action Bar */}
       <div className="flex items-center justify-between border-b-4 border-black pb-4">
         <div>
           <h4 className="text-2xl font-black text-black uppercase tracking-tight mb-1">My Arena Listings</h4>
@@ -149,7 +130,6 @@ export default function OwnerTurfs({
         </button>
       </div>
 
-      {/* Grid of Turf Listings */}
       {turfs.length === 0 ? (
         <div className="flex flex-col items-center justify-center p-12 border-4 border-dashed border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-black mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -167,15 +147,12 @@ export default function OwnerTurfs({
               key={turf._id}
               className="w-full bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-4px] hover:translate-y-[-4px] transition-all duration-150 flex flex-col justify-between overflow-hidden"
             >
-              {/* Fallback grass grid banner */}
               <div className="h-32 bg-gradient-to-br from-[#15803d] to-[#166534] relative flex items-center justify-center border-b-4 border-black select-none">
                 <div className="absolute inset-0 opacity-15 pointer-events-none" style={{
                   backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)',
                   backgroundSize: '12px 12px'
                 }}></div>
-                {/* Center circle */}
                 <div className="w-16 h-16 rounded-full border border-white/20 absolute"></div>
-                {/* Center line */}
                 <div className="w-full h-0.5 bg-white/20 absolute"></div>
 
                 <div className="absolute top-3 right-3 bg-[#fef08a] text-black font-black text-[10px] px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] uppercase">
@@ -183,7 +160,6 @@ export default function OwnerTurfs({
                 </div>
               </div>
 
-              {/* Turf Content Info */}
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                 <div>
                   <div className="flex items-start justify-between mb-1">
@@ -204,7 +180,6 @@ export default function OwnerTurfs({
                     {turf.description}
                   </p>
 
-                  {/* Facilities list badges */}
                   <div className="flex flex-wrap gap-2 pt-3">
                     {turf.facilities?.map((fac, idx) => (
                       <span
@@ -219,7 +194,6 @@ export default function OwnerTurfs({
                   </div>
                 </div>
 
-                {/* Listing Action Buttons */}
                 <div className="flex items-center justify-between border-t-2 border-black pt-4 mt-2 gap-3">
                   <div className="flex flex-col">
                     <span className="text-[10px] font-black text-gray-500 uppercase tracking-wider">Price/Hour</span>
@@ -259,11 +233,9 @@ export default function OwnerTurfs({
         </div>
       )}
 
-      {/* 3. Add/Edit Overlay Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-white border-4 border-black w-full max-w-xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden max-h-[90vh] flex flex-col animate-scaleUp">
-            {/* Modal Header */}
             <div className="p-6 border-b-4 border-black flex items-center justify-between bg-[#c084fc] text-black">
               <h5 className="text-lg font-black uppercase tracking-wide">
                 {editingTurf ? `Edit Turf: ${editingTurf.name}` : 'Create New Turf listing'}
@@ -278,7 +250,6 @@ export default function OwnerTurfs({
               </button>
             </div>
 
-            {/* Scrollable Form Body */}
             <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto flex-1 text-xs">
               <div className="space-y-1">
                 <label className="block text-black font-black uppercase tracking-wider mb-1">Turf Name</label>
@@ -287,7 +258,7 @@ export default function OwnerTurfs({
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  placeholder="e.g. Arena Camp Nou"
+                  placeholder="e.g. Sporty5"
                   className="w-full bg-white border-2 border-black text-black px-3.5 py-2.5 font-bold focus:outline-none focus:bg-[#fafaf9] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
                   required
                 />
@@ -371,7 +342,6 @@ export default function OwnerTurfs({
                 </div>
               </div>
 
-              {/* Facilities Checkboxes */}
               <div className="space-y-2 pt-2">
                 <label className="block text-black font-black uppercase tracking-wider">Select Amenities</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -400,7 +370,6 @@ export default function OwnerTurfs({
                 </div>
               </div>
 
-              {/* Modal Footer Buttons */}
               <div className="flex items-center gap-3 pt-6 border-t-4 border-black mt-6 bg-white justify-end">
                 <button
                   type="button"

@@ -1,18 +1,9 @@
 import React, { useState } from 'react';
 
-/**
- * AuthView - Role-based Login and Signup forms.
- * Player view uses Neo-Brutalist Light styling.
- * Owner view uses Sleek Dark Mode styling.
- *
- * @param {Object} props
- * @param {function} props.onLogin - Callback returning authenticated user session
- */
 export default function AuthView({ onLogin = () => {} }) {
-  const [role, setRole] = useState('player'); // 'player' | 'owner'
+  const [role, setRole] = useState('player');
   const [isRegistering, setIsRegistering] = useState(false);
 
-  // Form states
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -35,20 +26,16 @@ export default function AuthView({ onLogin = () => {} }) {
       return;
     }
 
-    // Pass the user details to simulated login handler
     onLogin({
-      name: isRegistering ? name : (isOwner ? 'Default Owner Vendor' : 'John Player'),
+      name: isRegistering ? name : (isOwner ? 'Default Owner Vendor' : 'Sashwath'),
       email,
       role,
-      phone: isRegistering ? phone : (isOwner ? '1234567890' : '1122334455'),
+      phone: isRegistering ? phone : (isOwner ? '1234567890' : '9988776655'),
     });
   };
 
-  // Theme styling definitions
   const containerClass = 'min-h-screen bg-[#fafaf9] text-black flex items-center justify-center p-4 font-sans';
-
   const cardClass = 'bg-white border-4 border-black p-8 w-full max-w-md shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] space-y-6';
-
   const inputClass = 'w-full bg-white border-2 border-black text-black px-3.5 py-2.5 rounded-none focus:outline-none focus:bg-yellow-50 font-bold text-xs';
 
   const btnClass = isOwner
@@ -58,7 +45,6 @@ export default function AuthView({ onLogin = () => {} }) {
   return (
     <div className={containerClass}>
       <div className={cardClass}>
-        {/* Logo Section */}
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -73,7 +59,6 @@ export default function AuthView({ onLogin = () => {} }) {
           </p>
         </div>
 
-        {/* Role Select Tabs */}
         <div className="grid grid-cols-2 p-1 gap-1 bg-gray-100 border-2 border-black">
           <button
             type="button"
@@ -99,7 +84,6 @@ export default function AuthView({ onLogin = () => {} }) {
           </button>
         </div>
 
-        {/* Header Text */}
         <div className="text-center">
           <h2 className="text-lg font-black uppercase">
             {isRegistering ? 'Create Account' : 'Welcome Back'}
@@ -111,14 +95,12 @@ export default function AuthView({ onLogin = () => {} }) {
           </p>
         </div>
 
-        {/* Error message */}
         {errorMessage && (
           <div className="p-3 text-xs font-bold border-2 border-black bg-[#fecaca] text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
             {errorMessage}
           </div>
         )}
 
-        {/* Auth Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {isRegistering && (
             <>
@@ -128,7 +110,7 @@ export default function AuthView({ onLogin = () => {} }) {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="John Doe"
+                  placeholder="e.g. Sashwath"
                   className={inputClass}
                   required
                 />
@@ -176,7 +158,6 @@ export default function AuthView({ onLogin = () => {} }) {
           </button>
         </form>
 
-        {/* Register switcher */}
         <div className="text-center text-[11px] font-bold pt-2 border-t-2 border-black">
           <span className="text-gray-500">
             {isRegistering ? 'Already have an account? ' : "Don't have an account? "}

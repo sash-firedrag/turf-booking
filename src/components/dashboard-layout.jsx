@@ -1,19 +1,5 @@
 import React from 'react';
 
-/**
- * DashboardLayout - Core layout shell for TurfSpace.
- * Supports:
- * - Desktop sidebar (hidden on mobile).
- * - Sticky bottom navigation bar for mobile (hidden on desktop).
- * - Main content container.
- * - Dynamic theme states: Neo-Brutalist Light (Player) vs Sleek Dark Mode (Owner).
- *
- * @param {Object} props
- * @param {React.ReactNode} props.children - Main content to render.
- * @param {string} props.role - User role ('player' | 'owner'). Defaults to 'player'.
- * @param {string} props.activeTab - Active tab identifier for highlighting navigation items.
- * @param {function} props.onTabChange - Callback function when user clicks on a navigation item.
- */
 export default function DashboardLayout({
   children,
   role = 'player',
@@ -24,7 +10,6 @@ export default function DashboardLayout({
 }) {
   const isOwner = role === 'owner';
 
-  // Navigation Configs based on Role
   const playerNavigation = [
     {
       id: 'explore',
@@ -106,27 +91,18 @@ export default function DashboardLayout({
 
   const navigation = isOwner ? ownerNavigation : playerNavigation;
 
-  // --- Theme Classes ---
   const containerClass = 'min-h-screen bg-[#fafaf9] text-black flex flex-col md:flex-row font-sans';
-
   const sidebarClass = 'hidden md:flex md:w-68 md:flex-col bg-white border-r-4 border-black';
-
   const bottomNavClass = 'md:hidden fixed bottom-0 left-0 right-0 h-18 bg-white border-t-4 border-black flex items-center justify-around px-2 z-50 shadow-[0_-4px_0_0_rgba(0,0,0,1)]';
-
   const mainAreaClass = 'flex-1 flex flex-col overflow-y-auto pb-20 md:pb-6';
-
   const headerClass = 'h-20 border-b-4 border-black flex items-center justify-between px-6 bg-white sticky top-0 z-40';
-
   const logoTextClass = 'text-2xl font-black uppercase tracking-tightest';
 
   return (
     <div className={containerClass}>
-      {/* 1. Desktop Sidebar */}
       <aside className={sidebarClass}>
-        {/* Brand Logo Header */}
         <div className="flex items-center justify-center p-6 border-b-4 border-black bg-[#7c3aed] text-white">
           <div className="flex items-center gap-2">
-            {/* Direct SVG Ball Icon */}
             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2m4.6-2.065a9 9 0 10-18.19 0" />
             </svg>
@@ -136,7 +112,6 @@ export default function DashboardLayout({
           </div>
         </div>
 
-        {/* Navigation Items (Desktop) */}
         <nav className="flex-1 px-4 py-6 space-y-3">
           {navigation.map((item) => {
             const isActive = activeTab === item.id;
@@ -161,7 +136,6 @@ export default function DashboardLayout({
           })}
         </nav>
 
-        {/* User Account / Footer */}
         <div 
           onClick={() => onTabChange(isOwner ? 'owner-settings' : 'profile')}
           className="p-4 border-t-4 border-black bg-gray-50 hover:bg-gray-200 cursor-pointer active:bg-gray-300 transition-colors duration-150 group"
@@ -170,25 +144,22 @@ export default function DashboardLayout({
             <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-black ${
               isOwner ? 'bg-[#bae6fd]' : 'bg-[#f472b6]'
             }`}>
-              {user?.name ? user.name.charAt(0).toUpperCase() : (isOwner ? 'O' : 'P')}
+              {user?.name ? user.name.charAt(0).toUpperCase() : (isOwner ? 'O' : 'S')}
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-black truncate group-hover:underline">
-                {user?.name || (isOwner ? 'Vendor Admin' : 'John Player')}
+                {user?.name || (isOwner ? 'Vendor Admin' : 'Sashwath')}
               </p>
               <p className="text-xs text-gray-650 truncate">
-                {user?.email || (isOwner ? 'owner@turfspace.com' : 'player@turfspace.com')}
+                {user?.email || (isOwner ? 'owner@turfspace.com' : 'sashwath@example.com')}
               </p>
             </div>
           </div>
         </div>
       </aside>
 
-      {/* 2. Main Content Area */}
       <main className={mainAreaClass}>
-        {/* Header (Desktop + Mobile) */}
         <header className={headerClass}>
-          {/* Logo on mobile / Title on desktop */}
           <div className="flex items-center gap-2 md:gap-0">
             <div className="md:hidden flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -201,7 +172,6 @@ export default function DashboardLayout({
             </h1>
           </div>
 
-          {/* Quick Header actions */}
           <div className="flex items-center gap-3">
             <span className="text-xs px-3 py-1.5 rounded-full font-bold uppercase bg-[#fef08a] text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               {role} portal
@@ -217,13 +187,11 @@ export default function DashboardLayout({
           </div>
         </header>
 
-        {/* Dynamic Inner Content */}
         <div className="p-4 md:p-8 flex-1">
           {children}
         </div>
       </main>
 
-      {/* 3. Sticky Bottom Navigation Bar (Mobile only) */}
       <nav className={bottomNavClass}>
         {navigation.map((item) => {
           const isActive = activeTab === item.id;
